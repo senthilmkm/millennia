@@ -76,6 +76,7 @@ import { AstrolabeDial } from './src/components/AstrolabeDial';
 import { DialLegend } from './src/components/DialLegend';
 import { EclipseDiagram } from './src/components/EclipseDiagram';
 import { AlmanacModal } from './src/components/AlmanacModal';
+import { OnboardingModal } from './src/components/OnboardingModal';
 import {
   BirthSkyModal,
   CountryPickerModal,
@@ -107,7 +108,7 @@ function triggerHaptic(type: 'light' | 'medium' | 'heavy', enabled: boolean) {
   }
 }
 
-type ActiveModal = null | 'country' | 'drawer' | 'discover' | 'birth' | 'almanac' | 'settings' | 'notifications' | 'paywall' | 'qa';
+type ActiveModal = null | 'country' | 'drawer' | 'discover' | 'birth' | 'almanac' | 'settings' | 'notifications' | 'paywall' | 'onboarding' | 'qa';
 type WarpSpeed = 0 | 1 | 10 | 100;
 
 const HIT_SLOP = { top: 8, bottom: 8, left: 6, right: 6 };
@@ -156,6 +157,7 @@ function MillenniaApp() {
   const [lastBirthDate, setLastBirthDate] = useState<string>('1995-06-15');
   const [lastBirthTime, setLastBirthTime] = useState<string>('12:00');
   const [personalMilestones, setPersonalMilestones] = useState<PersonalMilestone[]>([]);
+  const [onboardingCompleted, setOnboardingCompleted] = useState<boolean>(true);
   const [isPro, setIsPro] = useState<boolean>(false);
   const [hydrated, setHydrated] = useState<boolean>(false);
   const huntStartMsRef = useRef<number>(0);
@@ -310,6 +312,9 @@ function MillenniaApp() {
         if (saved.lastBirthTime) setLastBirthTime(saved.lastBirthTime);
         if (saved.dailyShareText) setDailyShareText(saved.dailyShareText);
         if (Array.isArray(saved.personalMilestones)) setPersonalMilestones(saved.personalMilestones);
+        const done = Boolean(saved.onboardingCompleted);
+        setOnboardingCompleted(done);
+        if (!done) setActiveModal('onboarding');
       } else {
         // First-time user: auto-detect country from device IANA timezone (zero permissions!)
         const detectedCode = detectInitialCountryCode();
@@ -320,6 +325,8 @@ function MillenniaApp() {
           setHemisphere(c.hemisphere);
           setUseUTC(false);
         }
+        setOnboardingCompleted(false);
+        setActiveModal('onboarding');
       }
       setHydrated(true);
     })();
@@ -352,6 +359,7 @@ function MillenniaApp() {
       lastBirthTime,
       dailyShareText,
       personalMilestones,
+      onboardingCompleted,
     });
   }, [
     hydrated,
@@ -375,6 +383,7 @@ function MillenniaApp() {
     lastBirthTime,
     dailyShareText,
     personalMilestones,
+    onboardingCompleted,
   ]);
 
   const activeCity = useMemo(() => {
@@ -1826,6 +1835,7 @@ function MillenniaApp() {
         }}
         isPro={isPro}
         onOpenPaywall={() => openModal('paywall')}
+        onReplayOnboarding={() => openModal('onboarding')}
         onClose={closeModal}
       />
 
@@ -1982,6 +1992,29 @@ function MillenniaApp() {
         onUnlockedPro={() => setIsPro(true)}
         onShowToast={showToast}
         onClose={closeModal}
+      />
+
+      <OnboardingModal
+        visible={activeModal === 'onboarding'}
+        country={country}
+        almanacSystem={almanacSystem}
+        almanacLang={almanacLang}
+        initialBirthDate={lastBirthDate}
+        onSelectCountry={handleSelectCountry}
+        onChangeSystem={(sys) => {
+          setAlmanacSystem(sys);
+          const nextActiveSys = resolveAlmanacSystem(sys, country);
+          const nextLangs = getLanguagesForCountry(country.code, nextActiveSys);
+          if (!nextLangs.some((l) => l.code === almanacLang)) {
+            setAlmanacLang('en');
+          }
+        }}
+        onChangeLang={(code) => setAlmanacLang(code)}
+        onSaveBirthDate={(dateStr) => setLastBirthDate(dateStr)}
+        onComplete={() => {
+          setOnboardingCompleted(true);
+          closeModal();
+        }}
       />
 
       <QaModal visible={activeModal === 'qa'} results={qaResults} onClose={closeModal} />

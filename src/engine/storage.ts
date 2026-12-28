@@ -27,6 +27,7 @@ export interface PersistedAppState {
   lastBirthTime?: string;
   dailyShareText?: string | null;
   personalMilestones?: PersonalMilestone[];
+  onboardingCompleted?: boolean;
 }
 
 export async function loadPersistedState(): Promise<PersistedAppState | null> {

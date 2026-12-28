@@ -1606,6 +1606,7 @@ export const SettingsModal = React.memo(
     onResetDefaults,
     isPro,
     onOpenPaywall,
+    onReplayOnboarding,
     onClose,
   }: {
     visible: boolean;
@@ -1632,6 +1633,7 @@ export const SettingsModal = React.memo(
     onResetDefaults: () => void;
     isPro: boolean;
     onOpenPaywall: () => void;
+    onReplayOnboarding: () => void;
     onClose: () => void;
   }) => {
     const [confirmReset, setConfirmReset] = useState(false);
@@ -1865,6 +1867,18 @@ export const SettingsModal = React.memo(
               </View>
             </TouchableOpacity>
           )}
+
+          <TouchableOpacity
+            onPress={onReplayOnboarding}
+            style={styles.listRow}
+          >
+            <Text style={{ fontSize: 16, color: COLORS.gold }}>✦</Text>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.listTitle}>Replay Welcome Guide</Text>
+              <Text style={styles.listSub}>Revisit quick setup for Country, Tradition &amp; Birth Date</Text>
+            </View>
+            <Text style={{ color: COLORS.gold }}>→</Text>
+          </TouchableOpacity>
 
           <TouchableOpacity
             onPress={() => {
