@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use — Millennia: Astrolabe &amp; Almanac</title>
+  <meta name="description" content="Terms of Use and Prediction Disclaimer for Millennia: Astrolabe & Almanac." />
+  <meta name="theme-color" content="#04060D" />
+  <style>
+    :root {
+      --bg: #04060D;
+      --card: rgba(13, 20, 38, 0.88);
+      --gold: #E8C57B;
+      --gold-soft: rgba(232, 197, 123, 0.30);
+      --solar: #FF6B35;
+      --silver: #E2E8F0;
+      --muted: #94A3B8;
+      --border: rgba(226, 232, 240, 0.10);
+      --serif: "Baskerville", Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --mono: "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% -10%, #121C36 0%, #070B17 44%, var(--bg) 100%);
+      color: var(--silver);
+      font-family: var(--sans);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background: rgba(4, 6, 13, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 980px; margin: 0 auto; padding: 14px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--gold); font-family: var(--serif); font-size: 19px; font-weight: 700; letter-spacing: 2px;
+      text-decoration: none !important;
+    }
+    .brand-dot {
+      width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--gold);
+      display: grid; place-items: center; font-size: 12px;
+      background: radial-gradient(circle, rgba(232,197,123,0.22), rgba(4,6,13,0.9));
+    }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; font-weight: 500; }
+    .nav-links a { color: var(--silver); opacity: 0.85; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); opacity: 1; text-decoration: none; }
+
+    .container { max-width: 860px; margin: 0 auto; padding: 52px 22px 68px; }
+    .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+    h1 { font-family: var(--serif); font-size: clamp(30px, 4.4vw, 42px); color: #FFFFFF; margin: 8px 0 8px; }
+    .updated { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 28px; }
+
+    .disclaimer-box {
+      background: linear-gradient(135deg, rgba(255,107,53,0.12), rgba(13,20,38,0.95));
+      border: 1px solid rgba(255,107,53,0.45);
+      border-left: 4px solid var(--solar);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 26px;
+    }
+    .disclaimer-title {
+      font-family: var(--serif); font-size: 19px; color: #FDBA74; font-weight: 700; margin: 0 0 8px;
+    }
+    .disclaimer-box p { margin: 0 0 8px; font-size: 14.5px; color: var(--silver); }
+    .disclaimer-box p:last-child { margin-bottom: 0; }
+
+    .doc-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 30px;
+    }
+    h2 {
+      font-family: var(--serif); font-size: 21px; color: var(--gold);
+      margin: 26px 0 8px; padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+    p { margin: 0 0 12px; font-size: 14.5px; color: var(--silver); opacity: 0.9; }
+    ul { margin: 6px 0 14px; padding-left: 20px; }
+    li { margin-bottom: 6px; font-size: 14.5px; color: var(--silver); opacity: 0.9; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 30px 22px 42px; background: rgba(4,6,13,0.9);
+    }
+    .footer-inner {
+      max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 16px; font-size: 13.5px; color: var(--muted);
+    }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .footer-links a { color: var(--silver); }
+    .footer-links a:hover { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-dot">✦</span> MILLENNIA</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Overview</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a class="active" href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="kicker">Legal &amp; Disclaimer</div>
+    <h1>Terms of Use</h1>
+    <div class="updated">Effective Date: December 28, 2026 · Millennia: Astrolabe &amp; Almanac</div>
+
+    <div class="disclaimer-box">
+      <div class="disclaimer-title">Important Notice — Predictions &amp; Independent Verification</div>
+      <p>
+        <strong>Millennia is an informational, educational, and cultural prediction tool only.</strong> All astrological readings, Vedic Panchang elements (Tithi, Nakshatra, Pada, Yoga, Karana, Muhurtas, Rahu Kaal, Grahan/Sutak), planetary transits (Sani, Guru &amp; Rahu–Ketu Peyarchi / Gochar), Birth Sky / Chandra Kundli charts, Moon Match scores, eclipse timings, and historical/cultural calendar conversions are computed predictions and estimates.
+      </p>
+      <p>
+        <strong>You should always verify any date, timing, or prediction with alternate or qualified sources</strong> (such as local observatories, official religious/regional Panchang authorities, or qualified professionals) before taking any action or making any personal, religious, ceremonial, travel, medical, financial, or legal decision.
+      </p>
+    </div>
+
+    <article class="doc-card">
+      <h2>1. Acceptance of Terms</h2>
+      <p>
+        By downloading, accessing, or using <strong>Millennia: Astrolabe &amp; Almanac</strong> (on iOS, Android, or Web), you agree to be bound by these Terms of Use and our <a href="privacy.html">Privacy Policy</a>. If you do not agree, please discontinue use of the app.
+      </p>
+
+      <h2>2. Nature of Calculations &amp; Predictions</h2>
+      <p>
+        While Millennia uses respected astronomical models (including Meeus solar/lunar algorithms, JPL Standish planetary elements, and Lahiri Sidereal Ayanamsa), you acknowledge and agree that:
+      </p>
+      <ul>
+        <li>Astrological systems, Ayanamsa conventions, regional Panchang schools (e.g., Drik vs. Vakya, Purnimanta vs. Amanta), and local crescent sightings (Hilal) can legitimately differ between communities and authorities.</li>
+        <li>Eclipse visibility, Sunrise/Sunset, and Moonrise/Moonset times can vary slightly based on elevation, atmospheric refraction, and local horizon obstructions.</li>
+        <li>Nothing in Millennia constitutes medical, psychological, financial, investment, legal, or safety advice. Any action you take based on information from the app is strictly at your own discretion and risk, and you should always consult alternate sources first.</li>
+      </ul>
+
+      <h2>3. License &amp; Permitted Use</h2>
+      <p>
+        We grant you a personal, non-exclusive, non-transferable, revocable license to use Millennia for personal, educational, and non-commercial reference (including exporting PDFs and Sky Posters for personal, family, or consultation sharing). You may not reverse-engineer, redistribute, resell, or misrepresent the app as your own product.
+      </p>
+
+      <h2>4. Data Storage, Local Persistence &amp; Lifetime Pro</h2>
+      <p>
+        Millennia operates 100% offline without cloud user accounts or external data storage servers:
+      </p>
+      <ul>
+        <li><strong>On-Device Storage Only:</strong> Your selected country, city, almanac tradition, language, calendar preferences, entered birth date/time, pinned personal milestones, notification preferences, and solved Cosmic Detective clues are stored <strong>exclusively locally on your device</strong> (iOS <code>AsyncStorage</code> or browser <code>localStorage</code>).</li>
+        <li><strong>Data Deletion &amp; Backups:</strong> Because we do not store your data on any server, uninstalling the app, resetting via <em>Settings → Reset to Defaults</em>, or clearing browser storage permanently removes your locally saved preferences and milestones (unless backed up by your own Apple iCloud Device Backup).</li>
+        <li><strong>Lifetime Pro Purchases &amp; Restore:</strong> Optional one-time <em>Millennia Lifetime Pro</em> purchases are processed and verified solely by Apple’s App Store (StoreKit) and RevenueCat. If you reinstall the app or switch to a new iPhone signed into the same Apple ID, tap <strong>Restore Purchases</strong> to restore your Lifetime Pro unlock anytime.</li>
+        <li><strong>Local Notifications:</strong> On-device reminders depend on your device’s OS settings, focus modes, and granted permissions; timely delivery cannot be guaranteed.</li>
+      </ul>
+
+      <h2>5. Intellectual Property</h2>
+      <p>
+        All visual designs, astrolabe artwork, UI layouts, code, and curated historical descriptions within Millennia are the intellectual property of the Millennia developer and are protected by applicable copyright and intellectual property laws.
+      </p>
+
+      <h2>6. Disclaimer of Warranties (“As Is”)</h2>
+      <p>
+        Millennia is provided on an <strong>“AS IS” and “AS AVAILABLE”</strong> basis without warranties of any kind, whether express or implied, including without limitation implied warranties of accuracy, merchantability, fitness for a particular purpose, or non-infringement.
+      </p>
+
+      <h2>7. Limitation of Liability</h2>
+      <p>
+        To the maximum extent permitted by applicable law, the developer of Millennia shall not be liable for any direct, indirect, incidental, special, consequential, or punitive damages arising out of or related to your use of, or reliance upon, any calculation, prediction, timing, notification, or exported document from the app.
+      </p>
+
+      <h2>8. Apple App Store Terms</h2>
+      <p>
+        For downloads via the Apple App Store, these Terms supplement Apple’s Standard Licensed Application End User License Agreement (EULA). Apple has no obligation to furnish maintenance or support services for Millennia.
+      </p>
+
+      <h2>9. Changes &amp; Contact</h2>
+      <p>
+        We may update these Terms of Use from time to time; the latest version will always appear on this page. For questions, contact <a href="mailto:senthil930@gmail.com">senthil930@gmail.com</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 Millennia: Astrolabe &amp; Almanac.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Millennia — Astrolabe, Panchang &amp; Celestial Almanac (1 AD – 2500 AD)</title>
+  <meta name="description" content="Spin through 2,500 years of Moon phases, eclipses, Vedic Panchang, 7 cultural calendars, South/North Indian Kundli, and 799 offline cities across 26 languages." />
+  <meta name="theme-color" content="#04060D" />
+  <style>
+    :root {
+      --bg: #04060D;
+      --bg-elev: #0A1020;
+      --card: rgba(13, 20, 38, 0.84);
+      --gold: #E8C57B;
+      --gold-soft: rgba(232, 197, 123, 0.28);
+      --gold-glow: rgba(232, 197, 123, 0.14);
+      --silver: #E2E8F0;
+      --muted: #94A3B8;
+      --solar: #FF6B35;
+      --emerald: #34D399;
+      --sky: #38BDF8;
+      --border: rgba(226, 232, 240, 0.10);
+      --serif: "Baskerville", Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --mono: "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% -10%, #131E3A 0%, #070B17 42%, var(--bg) 100%);
+      color: var(--silver);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* NAV */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(4, 6, 13, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-decoration: none !important;
+    }
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      background: radial-gradient(circle, rgba(232,197,123,0.22), rgba(4,6,13,0.9));
+      box-shadow: 0 0 18px rgba(232,197,123,0.25);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--silver); opacity: 0.85; transition: opacity 0.2s, color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); opacity: 1; text-decoration: none; }
+
+    /* HERO */
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 72px 22px 56px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-glow);
+      border: 1px solid var(--gold-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 56px);
+      line-height: 1.08;
+      margin: 0 0 18px;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 560px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #F0D28E, #C99D4A);
+      color: #090D18 !important;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(232, 197, 123, 0.24);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); text-decoration: none; box-shadow: 0 14px 34px rgba(232, 197, 123, 0.34); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--gold-soft);
+      color: var(--silver) !important;
+      font-weight: 600;
+      font-size: 14.5px;
+      padding: 12px 22px;
+      border-radius: 999px;
+    }
+    .btn-ghost:hover { background: rgba(232, 197, 123, 0.1); text-decoration: none; }
+
+    /* HERO ASTROLABE ART */
+    .dial-showcase {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .dial-glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,197,123,0.18) 0%, rgba(56,189,248,0.06) 45%, transparent 72%);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+    .astrolabe-svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 18px 40px rgba(0,0,0,0.65));
+    }
+    @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .spin-ring { transform-origin: 200px 200px; animation: slowSpin 90s linear infinite; }
+
+    /* METRICS STRIP */
+    .metrics {
+      max-width: 1120px;
+      margin: 0 auto 56px;
+      padding: 0 22px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .metric {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 1px solid var(--gold-soft);
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+    .metric-num {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+    .metric-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    /* SECTIONS */
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 44px 22px;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+    .section-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3.6vw, 38px);
+      color: #FFFFFF;
+      margin: 8px 0 10px;
+    }
+    .section-head p { color: var(--muted); margin: 0; font-size: 15.5px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 1px solid rgba(232,197,123,0.28);
+      border-radius: 18px;
+      padding: 24px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--gold-soft); }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--gold-glow);
+      border: 1px solid var(--gold-soft);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+    .card h3 {
+      font-family: var(--serif);
+      color: #FFFFFF;
+      font-size: 19px;
+      margin: 0 0 8px;
+    }
+    .card p { color: var(--muted); font-size: 14px; margin: 0; }
+
+    /* TRADITIONS PILLS */
+    .pill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .pill {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13.5px;
+      color: var(--silver);
+    }
+    .pill strong { color: var(--gold); }
+
+    /* PRIVACY & DISCLAIMER CALLOUT */
+    .trust-box {
+      background: linear-gradient(135deg, rgba(232,197,123,0.09), rgba(14,22,42,0.92));
+      border: 1px solid var(--gold-soft);
+      border-radius: 22px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 16px;
+    }
+    .trust-box h3 {
+      font-family: var(--serif);
+      color: var(--gold);
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+    .trust-box p { color: var(--silver); opacity: 0.88; font-size: 14px; margin: 0; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 56px;
+      padding: 34px 22px 46px;
+      background: rgba(4, 6, 13, 0.9);
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a { color: var(--silver); }
+    .footer-links a:hover { color: var(--gold); }
+
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 44px; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .cta-row { justify-content: center; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .trust-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot">✦</span>
+        MILLENNIA
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="active" href="index.html">Overview</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">✦ 1 AD – 2500 AD · 100% OFFLINE</div>
+        <h1>2,500 Years of the <span>Cosmos</span> in One Living Astrolabe.</h1>
+        <p>
+          Millennia unites Swiss-horology astronomical precision, authentic Vedic Panchang &amp; 7 world calendar traditions, glowing South &amp; North Indian Birth Charts, and 799 offline cities across 26 languages — with zero accounts and zero tracking.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#features">Explore Capabilities ↓</a>
+          <a class="btn-ghost" href="support.html">Help &amp; User Guide</a>
+        </div>
+      </div>
+
+      <div class="dial-showcase" aria-hidden="true">
+        <div class="dial-glow"></div>
+        <svg class="astrolabe-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="dialBg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#121C36" />
+              <stop offset="72%" stop-color="#080D1B" />
+              <stop offset="100%" stop-color="#04060D" />
+            </radialGradient>
+          </defs>
+          <circle cx="200" cy="200" r="190" fill="url(#dialBg)" stroke="#E8C57B" stroke-width="2" stroke-opacity="0.7" />
+          <circle cx="200" cy="200" r="172" fill="none" stroke="#E8C57B" stroke-width="0.9" stroke-opacity="0.35" stroke-dasharray="3 5" />
+          <circle cx="200" cy="200" r="136" fill="none" stroke="#E2E8F0" stroke-width="0.8" stroke-opacity="0.22" />
+          <circle cx="200" cy="200" r="92" fill="none" stroke="#E8C57B" stroke-width="1" stroke-opacity="0.32" />
+          <g class="spin-ring">
+            <circle cx="200" cy="28" r="7" fill="#FF6B35" />
+            <circle cx="200" cy="28" r="3.5" fill="#04060D" />
+            <circle cx="348" cy="115" r="5" fill="#38BDF8" />
+            <circle cx="348" cy="285" r="6" fill="#E11D48" />
+            <circle cx="200" cy="372" r="5" fill="#E8C57B" />
+            <circle cx="52" cy="285" r="5.5" fill="#34D399" />
+            <circle cx="52" cy="115" r="4.5" fill="#F3D5B5" />
+          </g>
+          <!-- Center Moon & Hands -->
+          <circle cx="200" cy="200" r="34" fill="#0A1020" stroke="#E8C57B" stroke-width="1.4" />
+          <path d="M200 172 A28 28 0 0 1 200 228 A18 28 0 0 0 200 172 Z" fill="#E8C57B" />
+          <line x1="200" y1="200" x2="200" y2="112" stroke="#E8C57B" stroke-width="2" stroke-linecap="round" />
+          <line x1="200" y1="200" x2="264" y2="178" stroke="#E2E8F0" stroke-width="1.4" stroke-linecap="round" />
+          <circle cx="200" cy="200" r="4.5" fill="#E8C57B" />
+          <text x="200" y="264" fill="#E8C57B" font-family="Georgia, serif" font-size="14" font-weight="700" letter-spacing="3" text-anchor="middle">MILLENNIA</text>
+          <text x="200" y="282" fill="#94A3B8" font-family="Menlo, monospace" font-size="9.5" letter-spacing="1.6" text-anchor="middle">1 AD · 2500 AD</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Key Numbers">
+      <div class="metric">
+        <div class="metric-num">2,500</div>
+        <div class="metric-label">Years (1–2500 AD)</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">7</div>
+        <div class="metric-label">Almanac Traditions</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">799</div>
+        <div class="metric-label">Offline Cities</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">38</div>
+        <div class="metric-label">Countries &amp; Eras</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">26</div>
+        <div class="metric-label">Native Languages</div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="section-head">
+        <div class="section-kicker">Precision &amp; Craft</div>
+        <h2>Everything Needed for Sky-Watchers, Historians &amp; Astrologers</h2>
+        <p>Built on high-accuracy astronomical algorithms (JPL Standish planetary elements, Meeus lunar/solar ephemerides, and Lahiri Ayanamsa) running entirely on your device.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-icon">✦</div>
+          <h3>Rotating Astrolabe Dial</h3>
+          <p>Spin smoothly across 2,500 years of Moon phases, solar &amp; lunar eclipses, 18-year Saros cycles, solstices, equinoxes, live planetary orbits, and historical eras — plus Full-Screen Swiss Watch Mode.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🕉</div>
+          <h3>Vedic Panchang &amp; Peyarchi</h3>
+          <p>Tithi, Nakshatra &amp; Pada with exact end times, Yoga, Karana, Chandra &amp; Surya Rashi, Regional Solar Months, Brahma &amp; Abhijit Muhurat, Rahu Kaal, Grahan Sutak alerts, and 12-Rashi Sani/Guru/Rahu–Ketu transits.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">☽</div>
+          <h3>Birth Sky &amp; Chandra Kundli</h3>
+          <p>Enter any birth date, local time, and country to generate glowing South &amp; North Indian Kundli charts, Cosmic Wrapped planetary ages, Moon Soulmate Match, and personalized upcoming Peyarchi transits.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">📄</div>
+          <h3>Printable PDF &amp; 9:16 Posters</h3>
+          <p>Export clean A4 Birth Horoscope &amp; Kundli PDFs, Daily Panchang sheets, or Full-Year Auspicious &amp; Peyarchi calendars for printing or WhatsApp sharing — plus luxury 9:16 Sky Posters.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🔔</div>
+          <h3>Custom Offline Alerts</h3>
+          <p>Schedule local on-device notifications for Purnima, Amavasya, Ekadashi, rare Auspicious Yogas, Sani/Guru/Rahu–Ketu Peyarchi, visible eclipses, and your pinned personal milestones.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🔎</div>
+          <h3>Time Portals &amp; Daily Riddle</h3>
+          <p>Jump straight to landmark historical eclipses, Gregorian calendar reform dates, and play the daily Cosmic Detective astronomical hunt.</p>
+        </article>
+      </div>
+
+      <div class="pill-cloud" aria-label="Supported Almanac Traditions">
+        <span class="pill"><strong>🕉</strong> Indian Vedic Panchang</span>
+        <span class="pill"><strong>✦</strong> Western Tropical</span>
+        <span class="pill"><strong>🏮</strong> Chinese 24 Solar Terms (Jieqi)</span>
+        <span class="pill"><strong>⛩</strong> Japanese Imperial &amp; Sekki</span>
+        <span class="pill"><strong>☪</strong> Islamic Hijri &amp; Hilal Crescent</span>
+        <span class="pill"><strong>✡</strong> Hebrew Lunisolar</span>
+        <span class="pill"><strong>🪷</strong> Thai Buddhist Era</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="trust-box">
+        <div>
+          <h3>100% Offline, Private &amp; On-Device Storage</h3>
+          <p>
+            Millennia requires no sign-up, no login, and no cloud servers. All preferences, saved birth dates, cities, and personal milestones are stored <strong>strictly locally on your device</strong> (and can be erased anytime via <em>Settings → Reset to Defaults</em> or by uninstalling). Optional Lifetime Pro purchases are verified securely via Apple StoreKit &amp; RevenueCat and can be restored anytime via <em>Restore Purchases</em>.
+            <br /><br />
+            <a href="privacy.html">Read Privacy Policy →</a>
+          </p>
+        </div>
+        <div>
+          <h3>Important Prediction Disclaimer</h3>
+          <p>
+            All astrological, Panchang, Muhurta, Kundli, Peyarchi, and celestial outputs in Millennia are mathematical predictions and cultural/informational guidance only. Always verify with alternate or qualified sources before making any personal, religious, medical, financial, or legal decisions.
+            <br /><br />
+            <a href="terms.html">Read Terms of Use →</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 Millennia: Astrolabe &amp; Almanac. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

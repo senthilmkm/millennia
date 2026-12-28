@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support &amp; User Guide — Millennia: Astrolabe &amp; Almanac</title>
+  <meta name="description" content="Help center, quick-start guide, FAQ, and support contact for Millennia: Astrolabe & Almanac." />
+  <meta name="theme-color" content="#04060D" />
+  <style>
+    :root {
+      --bg: #04060D;
+      --card: rgba(13, 20, 38, 0.86);
+      --gold: #E8C57B;
+      --gold-soft: rgba(232, 197, 123, 0.28);
+      --gold-glow: rgba(232, 197, 123, 0.12);
+      --silver: #E2E8F0;
+      --muted: #94A3B8;
+      --emerald: #34D399;
+      --border: rgba(226, 232, 240, 0.10);
+      --serif: "Baskerville", Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --mono: "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% -10%, #121C36 0%, #070B17 44%, var(--bg) 100%);
+      color: var(--silver);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background: rgba(4, 6, 13, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1020px; margin: 0 auto; padding: 14px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--gold); font-family: var(--serif); font-size: 19px; font-weight: 700; letter-spacing: 2px;
+      text-decoration: none !important;
+    }
+    .brand-dot {
+      width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--gold);
+      display: grid; place-items: center; font-size: 12px;
+      background: radial-gradient(circle, rgba(232,197,123,0.22), rgba(4,6,13,0.9));
+    }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; font-weight: 500; }
+    .nav-links a { color: var(--silver); opacity: 0.85; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); opacity: 1; text-decoration: none; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 54px 22px 64px; }
+    .kicker {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gold);
+    }
+    h1 {
+      font-family: var(--serif); font-size: clamp(30px, 4.4vw, 44px);
+      color: #FFFFFF; margin: 8px 0 12px; line-height: 1.15;
+    }
+    .lead { color: var(--muted); font-size: 16px; max-width: 680px; margin: 0 0 34px; }
+
+    .guide-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 38px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-top: 1px solid var(--gold-soft); border-radius: 16px; padding: 22px;
+    }
+    .card h2 {
+      font-family: var(--serif); font-size: 19px; color: var(--gold); margin: 0 0 8px;
+    }
+    .card p, .card li { color: var(--silver); opacity: 0.88; font-size: 14px; }
+    .card ul { margin: 8px 0 0; padding-left: 18px; }
+    .card li { margin-bottom: 5px; }
+
+    h2.sec-title {
+      font-family: var(--serif); font-size: 26px; color: #FFFFFF; margin: 36px 0 16px;
+    }
+    details {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 20px; margin-bottom: 12px;
+    }
+    details[open] { border-color: var(--gold-soft); }
+    summary {
+      cursor: pointer; font-weight: 600; color: #FFFFFF; font-size: 15px; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    summary::after { content: "+"; color: var(--gold); font-family: var(--mono); font-size: 18px; }
+    details[open] summary::after { content: "−"; }
+    details p { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
+
+    .contact-card {
+      margin-top: 38px;
+      background: linear-gradient(135deg, rgba(232,197,123,0.1), rgba(13,20,38,0.92));
+      border: 1px solid var(--gold-soft); border-radius: 18px; padding: 28px;
+    }
+    .contact-card h2 { font-family: var(--serif); color: var(--gold); margin: 0 0 8px; font-size: 22px; }
+    .contact-card p { margin: 0 0 14px; color: var(--silver); font-size: 14.5px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .badge {
+      font-family: var(--mono); font-size: 11.5px; color: var(--gold);
+      background: rgba(4,6,13,0.65); border: 1px solid var(--gold-soft);
+      border-radius: 999px; padding: 6px 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 30px 22px 42px; background: rgba(4,6,13,0.9);
+    }
+    .footer-inner {
+      max-width: 1020px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 16px; font-size: 13.5px; color: var(--muted);
+    }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .footer-links a { color: var(--silver); }
+    .footer-links a:hover { color: var(--gold); }
+
+    @media (max-width: 760px) { .guide-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-dot">✦</span> MILLENNIA</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Overview</a>
+        <a class="active" href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="kicker">Help Center &amp; Documentation</div>
+    <h1>Millennia Support</h1>
+    <p class="lead">
+      Everything you need to get the most out of Millennia: Astrolabe &amp; Almanac — from spinning the 2,500-year dial and selecting your city to exporting Kundli &amp; Panchang PDFs.
+    </p>
+
+    <div class="guide-grid">
+      <section class="card">
+        <h2>✦ Home Astrolabe Dial</h2>
+        <ul>
+          <li><strong>Spin through time:</strong> Drag the dial (or use mouse scroll on Web) to move across any day from 1 AD to 2500 AD.</li>
+          <li><strong>Inspect sky events:</strong> Tap any colored icon on the dial to inspect eclipses, Moon phases, planets, solstices, or history.</li>
+          <li><strong>Switch Country:</strong> Tap the top-left country pill to switch among 38 countries &amp; Global mode.</li>
+          <li><strong>Watch Mode:</strong> Open ⚙ Settings → Full-Screen Watch Mode for a clean luxury timepiece view.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>📖 Almanac, Cities &amp; Upcoming</h2>
+        <ul>
+          <li><strong>Change City:</strong> Tap the <strong>📍 City, Country ▾</strong> chip in the Almanac header to search 799 offline cities (or select the nearest major city).</li>
+          <li><strong>Change Tradition or Language:</strong> Tap the tradition dropdown (e.g., 🕉 Vedic Panchang ▾) or choose from 26 native languages.</li>
+          <li><strong>Auspicious &amp; Peyarchi Days:</strong> Open <strong>✦ Upcoming</strong> to view the next 45 days or the full year, toggle <strong>✨ Auspicious Only</strong>, and expand <strong>12 Rashis</strong> on Sani, Guru &amp; Rahu–Ketu transits.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>☽ My Birth Sky &amp; Kundli</h2>
+        <ul>
+          <li><strong>Enter Birth Date &amp; Time:</strong> Use <code>YYYY-MM-DD</code> and optional local time (24-hour like <code>22:15</code> or 12-hour like <code>10:15 PM</code>).</li>
+          <li><strong>Birth Country &amp; Language:</strong> Tap <strong>Country</strong> (searchable across 38 countries) and <strong>Language</strong> (all 26 languages) for localized Rashi, Nakshatra, Pada &amp; Peyarchi.</li>
+          <li><strong>South / North Kundli:</strong> Toggle instantly between South Indian and North Indian diamond charts.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>📄 PDF Export, Posters &amp; Alerts</h2>
+        <ul>
+          <li><strong>PDF Export:</strong> Tap <strong>PDF</strong> in the Almanac header (exports Daily Panchang, Ephemeris, or Yearly Auspicious calendar) or <strong>📄 Export PDF</strong> in My Birth Sky (exports 1-page Horoscope + Kundli).</li>
+          <li><strong>9:16 Sky Posters:</strong> Tap <strong>⬆ Share</strong> on Home or <strong>⬇ Save Poster</strong> in Birth Sky.</li>
+          <li><strong>Notifications:</strong> Open <strong>⚙ Settings → Almanac &amp; Sky Notifications</strong> to choose exact reminder categories and timing (100% offline local alerts on iOS).</li>
+        </ul>
+      </section>
+    </div>
+
+    <h2 class="sec-title">Frequently Asked Questions</h2>
+
+    <details>
+      <summary>Why can my Nakshatra or Rashi change if I don’t enter my birth time?</summary>
+      <p>The Moon moves approximately 13.2° per day and crosses into a new Nakshatra roughly once every 24 hours. If you leave the birth time blank, Millennia defaults to 12:00 PM local time. If you were born early morning or late evening near a Nakshatra boundary, entering your local birth time (e.g., <code>22:15</code> or <code>10:15 PM</code>) ensures the exact Nakshatra and Pada for that moment.</p>
+    </details>
+
+    <details>
+      <summary>My town isn’t listed in the 799 offline cities — what should I pick?</summary>
+      <p>Simply select the nearest major city in your country and time zone. Sunrise, Sunset, Rahu Kaal, and Muhurta timings will typically match within 1–3 minutes, while Tithi, Nakshatra, Yoga, Karana, and planetary positions are identical across the entire time zone.</p>
+    </details>
+
+    <details>
+      <summary>Does Millennia work without an internet connection?</summary>
+      <p>Yes! Every astronomical calculation, eclipse visibility estimate, Panchang element, Kundli chart, all 799 cities, all 26 languages, PDF generation, and local notifications work 100% offline directly on your device.</p>
+    </details>
+
+    <details>
+      <summary>How do I verify the app’s astronomical accuracy or reset my preferences?</summary>
+      <p>Open <strong>⚙ Settings</strong> from the top-right of the Home screen. Tap <strong>Verify Sky &amp; Math Accuracy (50 Checks)</strong> to run the built-in diagnostic suite anytime, or scroll to the bottom and tap <strong>Reset to Defaults</strong> to clear saved preferences and milestones.</p>
+    </details>
+
+    <details>
+      <summary>Should I rely solely on Millennia for major religious, life, medical, or financial decisions?</summary>
+      <p>No. Millennia provides mathematical astronomical calculations and traditional calendar/astrological predictions for informational and cultural exploration only. Because regional Panchang traditions, local horizon visibility, and personal interpretations can vary, we always recommend verifying with alternate or qualified sources before taking any important action. See our <a href="terms.html">Terms of Use</a> for details.</p>
+    </details>
+
+    <section class="contact-card">
+      <h2>Need Further Assistance?</h2>
+      <p>
+        Have a question, city request, language feedback, or bug report? Reach out directly and include your device model, iOS/Web version, and selected country/city so we can help quickly.
+      </p>
+      <p>
+        <strong>Email Support:</strong> <a href="mailto:senthil930@gmail.com">senthil930@gmail.com</a>
+      </p>
+      <div class="badge-row">
+        <span class="badge">App Version 1.0.0</span>
+        <span class="badge">iOS &amp; Web</span>
+        <span class="badge">100% Offline Privacy</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 Millennia: Astrolabe &amp; Almanac.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
