@@ -1,6 +1,6 @@
 import { CountryProfile, CulturalCalendarType, DEG2RAD } from '../theme';
 import { CityLocation } from '../data/almanacLocales';
-import AstronomyEngine, { computeDeltaT, extract24HourFromParts, supportsIanaTimeZone } from './astronomy';
+import AstronomyEngine, { computeDeltaT, getZonedDateTimeParts, supportsIanaTimeZone } from './astronomy';
 import { computeOuterPlanetPositions, computePlanetPositions } from './planets';
 import { getCulturalDateInfo } from './culturalCalendars';
 
@@ -197,23 +197,11 @@ export function getEffectiveOffsetMinsForJD(
   if (NO_DST_ZONES.has(tz) || !supportsIanaTimeZone()) return base;
   const approxYear = 2000 + (jdUT - 2451545.0) / 365.25;
   if (approxYear < 1900 || approxYear > 2100) return base;
-  try {
-    const utcMs = (jdUT - 2440587.5) * 86400000;
-    const parts = new Intl.DateTimeFormat('en-US', {
-      timeZone: tz,
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: true,
-    }).formatToParts(new Date(utcMs));
-    const g = (t: string) => parseInt(parts.find((p) => p.type === t)?.value || '0', 10);
-    const tzAsUtc = Date.UTC(g('year'), g('month') - 1, g('day'), extract24HourFromParts(parts), g('minute'));
-    return Math.round((tzAsUtc - utcMs) / 900000) * 15;
-  } catch {
-    return base;
-  }
+  const utcMs = (jdUT - 2440587.5) * 86400000;
+  const z = getZonedDateTimeParts(utcMs, tz);
+  if (!z) return base;
+  const tzAsUtc = Date.UTC(z.year, z.month - 1, z.day, z.hour24, z.minute);
+  return Math.round((tzAsUtc - utcMs) / 900000) * 15;
 }
 
 function formatLocalTimeFromJD(

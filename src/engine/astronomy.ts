@@ -870,6 +870,82 @@ export function supportsIanaTimeZone(): boolean {
   return _ianaSupported;
 }
 
+/**
+ * Splits date, time, and timeZoneName into separate Intl.DateTimeFormat calls so
+ * iOS Hermes (which drops hour/minute parts when combined with date + timeZoneName)
+ * always returns exact DST-aware local date, 24h time, and timezone label.
+ */
+export function getZonedDateTimeParts(
+  utcMs: number,
+  timeZone: string
+): {
+  year: number;
+  month: number;
+  day: number;
+  weekdayShort: string;
+  monthShort: string;
+  hour24: number;
+  minute: number;
+  second: number;
+  tzName: string;
+} | null {
+  try {
+    const dt = new Date(utcMs);
+    const dateParts = new Intl.DateTimeFormat('en-US', {
+      timeZone,
+      weekday: 'short',
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric',
+    }).formatToParts(dt);
+    const timeParts = new Intl.DateTimeFormat('en-US', {
+      timeZone,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true,
+    }).formatToParts(dt);
+
+    const dg = (t: string) => dateParts.find((p) => p.type === t)?.value || '';
+    const tg = (t: string) => timeParts.find((p) => p.type === t)?.value || '';
+
+    const year = parseInt(dg('year'), 10);
+    const month = parseInt(dg('month'), 10);
+    const day = parseInt(dg('day'), 10);
+    const hourStr = tg('hour');
+    const minStr = tg('minute');
+    if (Number.isNaN(year) || Number.isNaN(month) || Number.isNaN(day) || !hourStr || !minStr) {
+      return null;
+    }
+
+    let tzName = '';
+    try {
+      const tzParts = new Intl.DateTimeFormat('en-US', {
+        timeZone,
+        hour: '2-digit',
+        timeZoneName: 'short',
+      }).formatToParts(dt);
+      tzName = tzParts.find((p) => p.type === 'timeZoneName')?.value || '';
+    } catch {
+      tzName = '';
+    }
+
+    return {
+      year,
+      month,
+      day,
+      weekdayShort: dg('weekday').toUpperCase().slice(0, 3),
+      monthShort: MONTH_NAMES[Math.max(0, Math.min(11, month - 1))],
+      hour24: extract24HourFromParts(timeParts),
+      minute: parseInt(minStr, 10) || 0,
+      second: parseInt(tg('second'), 10) || 0,
+      tzName,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export function formatEventDateTime(
   ev: CelestialEvent,
   historical: boolean,
@@ -877,38 +953,16 @@ export function formatEventDateTime(
   country: CountryProfile
 ): { dateStr: string; timeStr: string } {
   if (!useUTC && country.code !== 'GLOBAL' && ev.date.year >= 1900 && ev.date.year <= 2100 && supportsIanaTimeZone()) {
-    try {
-      const unixMs = Math.round((ev.jdUT - 2440587.5) * 86400000) + 30000;
-      const dt = new Date(unixMs);
-      const parts = new Intl.DateTimeFormat('en-US', {
-        timeZone: country.ianaTimeZone,
-        weekday: 'short',
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: true,
-        timeZoneName: 'short',
-      }).formatToParts(dt);
-
-      const get = (type: string) => parts.find((p) => p.type === type)?.value || '';
-      const wd = get('weekday').toUpperCase().slice(0, 3);
-      const mon = get('month').toUpperCase().slice(0, 3);
-      const day = parseInt(get('day'), 10);
-      const yr = get('year');
-      const hr = String(extract24HourFromParts(parts)).padStart(2, '0');
-      const min = get('minute').padStart(2, '0');
-      const tzName = get('timeZoneName') || country.tzLabel;
-
-      if (wd && mon && !Number.isNaN(day) && yr) {
-        return {
-          dateStr: `${wd} · ${mon} ${day}, ${yr} AD`,
-          timeStr: ev.category === 'history' ? 'HISTORICAL ERA' : `${hr}:${min} ${tzName}`,
-        };
-      }
-    } catch {
-      // Fall back to fixed offset below
+    const unixMs = Math.round((ev.jdUT - 2440587.5) * 86400000) + 30000;
+    const z = getZonedDateTimeParts(unixMs, country.ianaTimeZone);
+    if (z && z.weekdayShort) {
+      const hr = String(z.hour24).padStart(2, '0');
+      const min = String(z.minute).padStart(2, '0');
+      const tzName = z.tzName || country.tzLabel;
+      return {
+        dateStr: `${z.weekdayShort} · ${z.monthShort} ${z.day}, ${z.year} AD`,
+        timeStr: ev.category === 'history' ? 'HISTORICAL ERA' : `${hr}:${min} ${tzName}`,
+      };
     }
   }
 
@@ -944,23 +998,15 @@ export function getLiveCountryClock(
   const pad = (n: number) => String(n).padStart(2, '0');
 
   if (!useUTC && country.code !== 'GLOBAL' && supportsIanaTimeZone()) {
-    try {
-      const parts = new Intl.DateTimeFormat('en-US', {
-        timeZone: country.ianaTimeZone,
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: true,
-        timeZoneName: 'short',
-      }).formatToParts(d);
-      const get = (t: string) => parts.find((p) => p.type === t)?.value || '';
-      const h = extract24HourFromParts(parts);
-      const m = parseInt(get('minute'), 10) || 0;
-      const s = parseInt(get('second'), 10) || 0;
-      const tz = get('timeZoneName') || country.tzLabel;
-      return { hours: h, minutes: m, seconds: s, formatted: `${pad(h)}:${pad(m)}:${pad(s)} ${tz}` };
-    } catch {
-      // Fallback below
+    const z = getZonedDateTimeParts(nowMs, country.ianaTimeZone);
+    if (z) {
+      const tz = z.tzName || country.tzLabel;
+      return {
+        hours: z.hour24,
+        minutes: z.minute,
+        seconds: z.second,
+        formatted: `${pad(z.hour24)}:${pad(z.minute)}:${pad(z.second)} ${tz}`,
+      };
     }
   }
 

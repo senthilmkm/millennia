@@ -47,7 +47,7 @@ import {
 } from '../data/countries';
 import { CURATED_CHRONICLES } from '../data/chronicles';
 import Svg, { Circle, Path } from 'react-native-svg';
-import AstronomyEngine, { buildMoonLitPath, extract24HourFromParts, formatEventDateTime, getDisplayTitle, supportsIanaTimeZone } from '../engine/astronomy';
+import AstronomyEngine, { buildMoonLitPath, formatEventDateTime, getDisplayTitle, getZonedDateTimeParts, supportsIanaTimeZone } from '../engine/astronomy';
 import { getCulturalDateInfo } from '../engine/culturalCalendars';
 import {
   computeLifetimeSky,
@@ -565,26 +565,12 @@ export const BirthSkyModal = React.memo(
         y <= 2100 &&
         supportsIanaTimeZone()
       ) {
-        try {
-          const approxUtcMs = (naiveJD - offsetMins / 1440 - 2440587.5) * 86400000;
-          const dt = new Date(approxUtcMs);
-          const parts = new Intl.DateTimeFormat('en-US', {
-            timeZone: targetCountry.ianaTimeZone,
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: true,
-            timeZoneName: 'short',
-          }).formatToParts(dt);
-          const g = (t: string) => parseInt(parts.find((p) => p.type === t)?.value || '0', 10);
-          const tzAsUtc = Date.UTC(g('year'), g('month') - 1, g('day'), extract24HourFromParts(parts), g('minute'));
+        const approxUtcMs = (naiveJD - offsetMins / 1440 - 2440587.5) * 86400000;
+        const z = getZonedDateTimeParts(approxUtcMs, targetCountry.ianaTimeZone);
+        if (z) {
+          const tzAsUtc = Date.UTC(z.year, z.month - 1, z.day, z.hour24, z.minute);
           offsetMins = Math.round((tzAsUtc - approxUtcMs) / 900000) * 15;
-          const tzName = parts.find((p) => p.type === 'timeZoneName')?.value;
-          if (tzName && tzName.length <= 6) resolvedTzLabel = tzName;
-        } catch {
-          // Keep standard country utcOffsetMinutes
+          if (z.tzName && z.tzName.length <= 6) resolvedTzLabel = z.tzName;
         }
       }
 
