@@ -14,12 +14,12 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
  * 3. Paste your public iOS SDK key (`appl_...`) below OR set `EXPO_PUBLIC_REVENUECAT_IOS_KEY` in EAS Secrets / `.env`.
  */
 export const REVENUECAT_IOS_API_KEY =
-  process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY || 'YOUR_REVENUECAT_IOS_API_KEY';
+  process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY || 'appl_riBqBegSqjFDnkjJpYVALjccIwd';
 
 export const REVENUECAT_ANDROID_API_KEY =
   process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY || 'YOUR_REVENUECAT_ANDROID_API_KEY';
 
-export const PRO_ENTITLEMENT_ID = 'pro';
+export const PRO_ENTITLEMENT_ID = 'millennia_ios_pro';
 export const LIFETIME_PRODUCT_ID = 'millennia_lifetime_pro';
 export const DEFAULT_LIFETIME_PRICE = '$9.99';
 
