@@ -36,8 +36,21 @@ let configured = false;
 let listenerRegistered = false;
 let externalUpdateCb: ((isPro: boolean) => void) | null = null;
 
+function isRunningInExpoGo(): boolean {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const Constants = require('expo-constants')?.default || require('expo-constants');
+    return (
+      Constants?.executionEnvironment === 'storeClient' ||
+      Constants?.appOwnership === 'expo'
+    );
+  } catch {
+    return false;
+  }
+}
+
 function getNativePurchasesModule(): any | null {
-  if (Platform.OS === 'web') return null;
+  if (Platform.OS === 'web' || isRunningInExpoGo()) return null;
   try {
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const mod = require('react-native-purchases');
@@ -179,7 +192,9 @@ export async function purchaseLifetime(
     return {
       success: false,
       isPro: false,
-      message: 'In-App Purchases are not configured yet. Add your RevenueCat API key in src/engine/purchases.ts.',
+      message: isRunningInExpoGo()
+        ? 'In-App Purchases work in TestFlight & App Store builds (not inside Expo Go).'
+        : 'In-App Purchases are not configured yet. Add your RevenueCat API key in src/engine/purchases.ts.',
     };
   }
 
@@ -236,7 +251,9 @@ export async function restoreLifetimePurchases(): Promise<{ isPro: boolean; mess
   if (!Purchases || !isRevenueCatConfigured()) {
     return {
       isPro: false,
-      message: 'Store restore requires your RevenueCat API key in src/engine/purchases.ts.',
+      message: isRunningInExpoGo()
+        ? 'Restore Purchases works in TestFlight & App Store builds (not inside Expo Go).'
+        : 'Store restore requires your RevenueCat API key in src/engine/purchases.ts.',
     };
   }
 
