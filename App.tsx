@@ -77,6 +77,7 @@ import { DialLegend } from './src/components/DialLegend';
 import { EclipseDiagram } from './src/components/EclipseDiagram';
 import { AlmanacModal } from './src/components/AlmanacModal';
 import { OnboardingModal } from './src/components/OnboardingModal';
+import { FaqModal } from './src/components/FaqModal';
 import {
   BirthSkyModal,
   CountryPickerModal,
@@ -108,7 +109,7 @@ function triggerHaptic(type: 'light' | 'medium' | 'heavy', enabled: boolean) {
   }
 }
 
-type ActiveModal = null | 'country' | 'drawer' | 'discover' | 'birth' | 'almanac' | 'settings' | 'notifications' | 'paywall' | 'onboarding' | 'qa';
+type ActiveModal = null | 'country' | 'drawer' | 'discover' | 'birth' | 'almanac' | 'settings' | 'notifications' | 'paywall' | 'onboarding' | 'faq' | 'qa';
 type WarpSpeed = 0 | 1 | 10 | 100;
 
 const HIT_SLOP = { top: 8, bottom: 8, left: 6, right: 6 };
@@ -1836,6 +1837,7 @@ function MillenniaApp() {
         isPro={isPro}
         onOpenPaywall={() => openModal('paywall')}
         onReplayOnboarding={() => openModal('onboarding')}
+        onOpenFaq={() => openModal('faq')}
         onClose={closeModal}
       />
 
@@ -2015,6 +2017,12 @@ function MillenniaApp() {
           setOnboardingCompleted(true);
           closeModal();
         }}
+      />
+
+      <FaqModal
+        visible={activeModal === 'faq'}
+        onBackToSettings={() => openModal('settings')}
+        onClose={closeModal}
       />
 
       <QaModal visible={activeModal === 'qa'} results={qaResults} onClose={closeModal} />

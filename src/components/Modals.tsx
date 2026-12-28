@@ -1607,6 +1607,7 @@ export const SettingsModal = React.memo(
     isPro,
     onOpenPaywall,
     onReplayOnboarding,
+    onOpenFaq,
     onClose,
   }: {
     visible: boolean;
@@ -1634,6 +1635,7 @@ export const SettingsModal = React.memo(
     isPro: boolean;
     onOpenPaywall: () => void;
     onReplayOnboarding: () => void;
+    onOpenFaq: () => void;
     onClose: () => void;
   }) => {
     const [confirmReset, setConfirmReset] = useState(false);
@@ -1867,6 +1869,18 @@ export const SettingsModal = React.memo(
               </View>
             </TouchableOpacity>
           )}
+
+          <TouchableOpacity
+            onPress={onOpenFaq}
+            style={styles.listRow}
+          >
+            <Text style={{ fontSize: 16 }}>❓</Text>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.listTitle}>Help &amp; FAQ</Text>
+              <Text style={styles.listSub}>Answers for Dial, Almanac, Birth Sky, Kundli, PDFs &amp; Pro</Text>
+            </View>
+            <Text style={{ color: COLORS.gold }}>→</Text>
+          </TouchableOpacity>
 
           <TouchableOpacity
             onPress={onReplayOnboarding}
